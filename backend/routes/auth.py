@@ -33,13 +33,15 @@ def role_required(role):
 
 @auth_bp.route('/')
 def index():
-    return redirect(
-        url_for(
-            'admin.admin_dashboard'
-            if session.get('role') == 'admin'
-            else ('student.student_dashboard' if session.get('user_id') else 'auth.login')
+    if session.get('user_id'):
+        return redirect(
+            url_for(
+                'admin.admin_dashboard'
+                if session.get('role') == 'admin'
+                else 'student.student_dashboard'
+            )
         )
-    )
+    return render_template('landing.html')
 
 
 @auth_bp.route('/register', methods=['GET', 'POST'])
